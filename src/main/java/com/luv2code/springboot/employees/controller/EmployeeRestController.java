@@ -1,6 +1,5 @@
 package com.luv2code.springboot.employees.controller;
 
-import com.luv2code.springboot.employees.dao.EmployeeDAO;
 import com.luv2code.springboot.employees.entity.Employee;
 import com.luv2code.springboot.employees.request.EmployeeRequest;
 import com.luv2code.springboot.employees.service.EmployeeService;
@@ -87,12 +86,9 @@ public class EmployeeRestController {
     )
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{employeeId}")
-    public ResponseEntity<String> deleteEmployee(@PathVariable @Min(1) Long employeeId) {
-
+    public void deleteEmployee(@PathVariable @Min(1) Long employeeId) {
         employeeService.deleteById(employeeId);
-
-        return ResponseEntity.ok("Employee deleted successfully");
-    }
+     }
 
 
 }
